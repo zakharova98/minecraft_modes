@@ -5,8 +5,12 @@ import com.example.golem.GolemItems;
 import com.example.golem.menu.GolemMenus;
 import com.example.unicorn.UnicornEntities;
 import com.example.unicorn.network.UnicornSprintNetworking;
-import com.example.magicwand.network.SkinPayload;
 import com.example.magicwand.command.SkinCommand;
+import com.example.magicwand.dynlight.DynamicLightCommand;
+import com.example.magicwand.dynlight.DynamicLights;
+import com.example.magicwand.network.SkinSyncPayload;
+import com.example.magicwand.network.SkinUploadPayload;
+import com.example.magicwand.skin.SkinServer;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -45,8 +49,8 @@ public class MagicWandMod implements ModInitializer {
 
     public static final ResourceKey<Item> FLASHLIGHT_OFF_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "flashlight_off"));
     public static final ResourceKey<Item> FLASHLIGHT_ON_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "flashlight_on"));
-    public static final Item FLASHLIGHT_OFF = Registry.register(BuiltInRegistries.ITEM, FLASHLIGHT_OFF_KEY, new FlashlightItem(new Item.Properties().setId(FLASHLIGHT_OFF_KEY).stacksTo(1), () -> MagicWandMod.FLASHLIGHT_ON));
-    public static final Item FLASHLIGHT_ON = Registry.register(BuiltInRegistries.ITEM, FLASHLIGHT_ON_KEY, new FlashlightItem(new Item.Properties().setId(FLASHLIGHT_ON_KEY).stacksTo(1), () -> MagicWandMod.FLASHLIGHT_OFF));
+    public static final Item FLASHLIGHT_OFF = Registry.register(BuiltInRegistries.ITEM, FLASHLIGHT_OFF_KEY, new FlashlightItem(new Item.Properties().setId(FLASHLIGHT_OFF_KEY).stacksTo(1), () -> MagicWandMod.FLASHLIGHT_ON, true));
+    public static final Item FLASHLIGHT_ON = Registry.register(BuiltInRegistries.ITEM, FLASHLIGHT_ON_KEY, new FlashlightItem(new Item.Properties().setId(FLASHLIGHT_ON_KEY).stacksTo(1), () -> MagicWandMod.FLASHLIGHT_OFF, false));
 
     public static final ResourceKey<Item> SNIPER_RIFLE_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "sniper_rifle"));
     public static final Item SNIPER_RIFLE = Registry.register(BuiltInRegistries.ITEM, SNIPER_RIFLE_KEY, new SniperRifleItem(new Item.Properties().setId(SNIPER_RIFLE_KEY).stacksTo(1)));
@@ -56,12 +60,33 @@ public class MagicWandMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        DranikItems.initialize();
+        TeaBushes.initialize();
+        CoffeeBushes.initialize();
+        TeaWorldgen.init();
         ModSounds.initialize();
         ServerTickEvents.END_SERVER_TICK.register(SniperBolt::tick);
 
         // === РЕГИСТРАЦИЯ GRABBER ===
         GrabberItems.initialize();
         Grabber.init();
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(tab -> {
+            tab.accept(new ItemStack(DranikItems.RAW_MEAT));
+            tab.accept(new ItemStack(DranikItems.RAW_FISH));
+            tab.accept(new ItemStack(DranikItems.RAW_MUSHROOM));
+            tab.accept(new ItemStack(DranikItems.MEAT));
+            tab.accept(new ItemStack(DranikItems.FISH));
+            tab.accept(new ItemStack(DranikItems.MUSHROOM));
+            tab.accept(new ItemStack(DranikItems.KVASS));
+            tab.accept(new ItemStack(DranikItems.TEA));
+            tab.accept(new ItemStack(TeaBushes.TEA_LEAVES));
+            tab.accept(new ItemStack(TeaBushes.TEA_BUSH_ITEM));
+            tab.accept(new ItemStack(DranikItems.COFFEE));
+            tab.accept(new ItemStack(CoffeeBushes.COFFEE_BEANS));
+            tab.accept(new ItemStack(CoffeeBushes.ROASTED_COFFEE_BEANS));
+            tab.accept(new ItemStack(CoffeeBushes.COFFEE_BUSH_ITEM));
+        });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(tab -> {
             tab.accept(new ItemStack(MAGIC_WAND));
@@ -81,8 +106,14 @@ public class MagicWandMod implements ModInitializer {
         GolemEntities.initialize();
         GolemMenus.initialize();
 
-        SkinPayload.register();
-        SkinPayload.registerServer();
+        // Скины: пакеты, сервер (хранение + рассылка), команда /skin
+        SkinSyncPayload.register();
+        SkinUploadPayload.register();
+        SkinServer.init();
         SkinCommand.register();
+
+        // Динамический свет (фонарик, факелы и т.д.)
+        DynamicLights.init();
+        DynamicLightCommand.register();
     }
 }

@@ -85,9 +85,11 @@ public final class SkinServer {
         if (old != null && old.hasSkin() && old.detectedSlim() == detectedSlim && Arrays.equals(old.png(), png)) {
             return; // тот же скин, ничего не делаем
         }
-        Entry updated = (old == null)
-                ? new Entry(png, detectedSlim, ModelPref.AUTO)
-                : old.withPng(png, detectedSlim);
+        // Тот же скин - ручной выбор рук (/skin model) сохраняется.
+        // Другой скин (например, переключились со Стива на Алекс) - руки определяются заново.
+        Entry updated = (old != null && Arrays.equals(old.png(), png))
+                ? old.withPng(png, detectedSlim)
+                : new Entry(png, detectedSlim, ModelPref.AUTO);
         SkinStore.put(id, updated);
         broadcast(server, id, updated);
     }

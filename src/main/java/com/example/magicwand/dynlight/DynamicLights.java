@@ -154,10 +154,13 @@ public final class DynamicLights {
             loaded = defaultLevels();
         }
 
+        // Старый конфиг мог быть создан до появления фонарика - добавляем его сами.
+        boolean addedDefault = loaded.putIfAbsent("magicwand:flashlight_on", 15) == null;
+
         enabled = en;
         interval = iv;
         levels = loaded;
-        if (!Files.exists(file)) {
+        if (!Files.exists(file) || addedDefault) {
             save();
         }
     }
