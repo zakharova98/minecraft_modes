@@ -35,9 +35,9 @@ final class SkinImageProcessor {
         BufferedImage img = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
         img.setRGB(0, 0, 64, h, src.getRGB(0, 0, 64, h, null, 0, 64), 0, 64);
 
-        // Скины Алекса оставляют колонку текстуры правой руки прозрачной - по ней определяем тип рук.
+        // Скины Алекса оставляют две последние колонки задней грани руки пустыми - по ним определяем тип рук.
         // Проверяем ДО того, как зальём базовый слой непрозрачным цветом.
-        boolean slim = !legacy && ((img.getRGB(54, 20) >>> 24) == 0);
+        boolean slim = !legacy && detectSlim(img);
 
         if (legacy) {
             copyRect(img, 4, 16, 16, 32, 4, 4);
@@ -68,6 +68,36 @@ final class SkinImageProcessor {
             throw new IOException("скин слишком большой после обработки (" + bytes.length + " байт)");
         }
         return new Result(bytes, slim);
+    }
+
+    /** Определяет тип рук по файлу скина. Старые скины 64x32 всегда с обычными руками (Стив). */
+    static Boolean detectSlim(Path file) {
+        try {
+            BufferedImage src = ImageIO.read(file.toFile());
+            if (src == null || src.getWidth() != 64 || src.getHeight() != 64) return null;
+            return detectSlim(src);
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    /**
+     * Алекс: у задней грани правой руки (x 54-55, y 20-31) или левой руки (x 46-47, y 52-63)
+     * две колонки прозрачные, у Стива там обычные закрашенные пиксели.
+     * Чёрный цвет за пустоту НЕ считаем: у скинов в чёрной одежде такие колонки бывают честно чёрными.
+     * Если тип определился неверно, его можно поправить командой /skin model slim|wide.
+     */
+    private static boolean detectSlim(BufferedImage img) {
+        return regionTransparent(img, 54, 20, 2, 12) || regionTransparent(img, 46, 52, 2, 12);
+    }
+
+    private static boolean regionTransparent(BufferedImage img, int x0, int y0, int w, int h) {
+        for (int x = x0; x < x0 + w; x++) {
+            for (int y = y0; y < y0 + h; y++) {
+                if ((img.getRGB(x, y) >>> 24) >= 16) return false;
+            }
+        }
+        return true;
     }
 
     /** Копия прямоугольника с зеркалом по X (так достраивается левая сторона для старых скинов). */

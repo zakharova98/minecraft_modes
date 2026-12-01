@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  B",
+    " S ",
+    "S  "
+  ],
+  "key": {
+    "B": "minecraft:blaze_rod",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "magicwand:magic_wand",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "item.golem.golem_core": "Golem Core",
+  "item.golem.golem_configurator": "Golem Configurator",
+  "entity.golem.storage_golem": "Storage Golem",
+  "menu.golem.storage_golem": "Golem Storage",
+  "gui.golem.sort": "Sort"
+}

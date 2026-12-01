@@ -2,10 +2,10 @@ package com.example.magicwand.client.mixin;
 
 import com.example.magicwand.client.SkinManager;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.player.PlayerSkin;
-import net.minecraft.world.entity.player.PlayerModelType;
 import net.minecraft.core.ClientAsset;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.PlayerModelType;
+import net.minecraft.world.entity.player.PlayerSkin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -18,18 +18,19 @@ public class PlayerSkinMixin {
     private void overrideSkin(CallbackInfoReturnable<PlayerSkin> cir) {
         AbstractClientPlayer player = (AbstractClientPlayer) (Object) this;
 
-        // Пытаемся получить кастомный скин из нашего менеджера
-        Identifier customSkin = SkinManager.getSkin(player.getUUID());
+        SkinManager.Skin custom = SkinManager.get(player.getUUID());
+        if (custom == null) return;
 
-        if (customSkin != null) {
-            ClientAsset.Texture bodyTexture = new ClientAsset.Texture() {
-                @Override public Identifier id() { return customSkin; }
-                @Override public Identifier texturePath() { return customSkin; }
-            };
+        Identifier id = custom.id();
+        ClientAsset.Texture bodyTexture = new ClientAsset.Texture() {
+            @Override public Identifier id() { return id; }
+            @Override public Identifier texturePath() { return id; }
+        };
 
-            cir.setReturnValue(new PlayerSkin(
-                    bodyTexture, null, null, PlayerModelType.WIDE, false
-            ));
-        }
+        cir.setReturnValue(new PlayerSkin(
+                bodyTexture, null, null,
+                custom.slim() ? PlayerModelType.SLIM : PlayerModelType.WIDE,
+                false
+        ));
     }
 }

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": "magicwand:raw_dranik_mushroom",
+  "result": {
+    "id": "magicwand:dranik_mushroom",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

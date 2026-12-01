@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "magicwand:block/coffee_bush_stage1"
+  }
+}
