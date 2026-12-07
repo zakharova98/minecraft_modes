@@ -24,7 +24,7 @@ loom {
     runs {
         client {
             programArg "--username"
-            programArg project.property("mc_username")
+            programArg project.findProperty("mc_username") ?: "Player"
         }
     }
 }
