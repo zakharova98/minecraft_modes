@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "magicwand:tea_bush"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "magicwand:blocks/tea_bush"
+}

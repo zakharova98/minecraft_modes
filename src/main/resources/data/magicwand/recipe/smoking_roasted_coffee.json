@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": "magicwand:coffee_beans",
+  "result": {
+    "id": "magicwand:roasted_coffee_beans",
+    "count": 1
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

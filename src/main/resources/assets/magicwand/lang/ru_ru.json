@@ -1,19 +1,6 @@
 {
-  "item.magicwand.magic_wand": "Магическая палочка",
-  "key.category.magicwand.unicorn": "Единорог",
-  "key.magicwand.unicorn_sprint": "Магический бег",
-  "item.magicwand.sniper_rifle": "Снайперская винтовка",
-  "item.magicwand.sniper_ammo": "Патрон для снайперки",
-  "item.magicwand.teleport_item": "Магический Телепорт",
-  "subtitles.magicwand.sniper_shot": "Выстрел из снайперской винтовки",
-  "subtitles.magicwand.sniper_bolt_open": "Затвор открывается",
-  "subtitles.magicwand.sniper_bolt_close": "Затвор закрывается",
-  "item.magicwand.flashlight_off": "Фонарик (выкл.)",
-  "item.magicwand.flashlight_on": "Фонарик (вкл.)",
-  "item.golem.golem_core": "Ядро голема",
-  "item.golem.golem_configurator": "Конфигуратор голема",
-  "entity.magicwand.unicorn": "Единорог",
-  "entity.golem.storage_golem": "Голем-хранитель",
-  "menu.golem.storage_golem": "Хранилище голема",
-  "gui.golem.sort": "Сортировать"
+  "item.magicwand.airliner_blueprint": "Чертёж-каталог построек",
+  "key.magicwand.map_menu": "Карта и метки",
+  "key.magicwand.map_toggle": "Показать / скрыть карту",
+  "key.category.magicwand.map": "Карта"
 }

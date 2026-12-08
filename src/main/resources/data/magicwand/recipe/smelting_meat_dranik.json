@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": "magicwand:raw_dranik_meat",
+  "result": {
+    "id": "magicwand:dranik_meat",
+    "count": 1
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}
