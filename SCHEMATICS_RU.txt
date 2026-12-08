@@ -1,0 +1,8 @@
+КАТАЛОГ ПОСТРОЕК
+
+/schematics              список построек
+/schematics select <id>  выбрать постройку (passenger_plane, trading_hall, cottage)
+/schematics info [id]    материалы по этапам
+
+Быстрее листать каталог ПКМ по воздуху с чертежом (Shift — назад).
+Список теперь задаётся кодом (пакет building), файлы .scheme больше не нужны.
