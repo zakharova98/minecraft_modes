@@ -1,7 +1,6 @@
 package com.example.magicwand.client;
 
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -28,11 +27,11 @@ public class SkinSelectScreen extends Screen {
         int top = this.height / 2 - 80;
 
         Component heading = Component.literal("Выбор скина");
-        this.addRenderableOnly(new StringWidget(cx - this.font.width(heading) / 2, top - 20, heading, this.font));
+        this.addRenderableOnly(UiLabels.label(this.font, cx - this.font.width(heading) / 2, top - 20, heading));
 
         if (skins.isEmpty()) {
             Component hint = Component.literal("Положите PNG 64x64 в config/magicwand/");
-            this.addRenderableOnly(new StringWidget(cx - this.font.width(hint) / 2, top + 20, hint, this.font));
+            this.addRenderableOnly(UiLabels.label(this.font, cx - this.font.width(hint) / 2, top + 20, hint));
         }
 
         String current = SkinManager.selected();
@@ -68,7 +67,7 @@ public class SkinSelectScreen extends Screen {
             this.addRenderableWidget(next);
 
             Component pageText = Component.literal((page + 1) + " / " + pages);
-            this.addRenderableOnly(new StringWidget(cx - this.font.width(pageText) / 2, navY + 6, pageText, this.font));
+            this.addRenderableOnly(UiLabels.label(this.font, cx - this.font.width(pageText) / 2, navY + 6, pageText));
         }
 
         this.addRenderableWidget(Button.builder(Component.literal("Закрыть"), button -> this.onClose())

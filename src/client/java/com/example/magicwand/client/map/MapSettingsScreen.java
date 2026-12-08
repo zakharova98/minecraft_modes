@@ -1,7 +1,7 @@
 package com.example.magicwand.client.map;
 
+import com.example.magicwand.client.UiLabels;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -20,10 +20,10 @@ public class MapSettingsScreen extends Screen {
     @Override
     protected void init() {
         int cx = this.width / 2;
-        int top = this.height / 2 - 100;
+        int top = Math.max(18, (this.height - 190) / 2);
 
         Component heading = Component.literal("Настройки карты");
-        this.addRenderableOnly(new StringWidget(cx - this.font.width(heading) / 2, top - 4, heading, this.font));
+        this.addRenderableOnly(UiLabels.label(this.font, cx - this.font.width(heading) / 2, top - 4, heading));
 
         // Показать / скрыть
         this.addRenderableWidget(Button.builder(
@@ -34,12 +34,12 @@ public class MapSettingsScreen extends Screen {
                 }).bounds(cx - 100, top + 14, 200, 20).build());
 
         // Размер квадрата
-        addStepper(cx, top + 42, "Размер: " + MapSettings.size(),
+        addStepper(cx, top + 40, "Размер: " + MapSettings.size(),
                 MapSettings.canShrink(), MapSettings.canGrow(),
                 () -> MapSettings.changeSize(-1), () -> MapSettings.changeSize(1));
 
         // Охват (сколько блоков видно): минус = ближе, плюс = дальше
-        addStepper(cx, top + 68, "Охват: " + MapSettings.cells() + " блоков",
+        addStepper(cx, top + 64, "Охват: " + MapSettings.cells() + " блоков",
                 MapSettings.canZoomIn(), MapSettings.canZoomOut(),
                 () -> MapSettings.changeZoom(-1), () -> MapSettings.changeZoom(1));
 
@@ -49,32 +49,32 @@ public class MapSettingsScreen extends Screen {
                 button -> {
                     MapSettings.nextCorner();
                     this.rebuildWidgets();
-                }).bounds(cx - 100, top + 96, 200, 20).build());
+                }).bounds(cx - 100, top + 88, 200, 20).build());
 
         this.addRenderableWidget(Button.builder(
                 Component.literal("Координаты: " + (MapSettings.showCoordinates() ? "вкл" : "выкл")),
                 button -> {
                     MapSettings.toggleCoordinates();
                     this.rebuildWidgets();
-                }).bounds(cx - 100, top + 122, 200, 20).build());
+                }).bounds(cx - 100, top + 112, 200, 20).build());
 
         this.addRenderableWidget(Button.builder(
                 Component.literal("Подписи меток: " + (MapSettings.showLabels() ? "вкл" : "выкл")),
                 button -> {
                     MapSettings.toggleLabels();
                     this.rebuildWidgets();
-                }).bounds(cx - 100, top + 148, 200, 20).build());
+                }).bounds(cx - 100, top + 136, 200, 20).build());
 
-        Component hint = Component.literal("Охват: «−» ближе, «+» дальше. Клавиша скрытия - в настройках управления.");
-        this.addRenderableOnly(new StringWidget(cx - this.font.width(hint) / 2, top + 176, hint, this.font));
+        Component hint = Component.literal("Охват: \"-\" ближе, \"+\" дальше. Скрыть карту: клавиша H.");
+        this.addRenderableOnly(UiLabels.label(this.font, cx - this.font.width(hint) / 2, top + 164, hint));
 
         this.addRenderableWidget(Button.builder(Component.literal("Сбросить"), button -> {
             MapSettings.reset();
             this.rebuildWidgets();
-        }).bounds(cx - 100, top + 192, 98, 20).build());
+        }).bounds(cx - 100, top + 180, 98, 20).build());
 
         this.addRenderableWidget(Button.builder(Component.literal("Готово"), button -> this.onClose())
-                .bounds(cx + 2, top + 192, 98, 20).build());
+                .bounds(cx + 2, top + 180, 98, 20).build());
     }
 
     /** Ряд "[−] текст [+]". */
@@ -94,7 +94,7 @@ public class MapSettingsScreen extends Screen {
         this.addRenderableWidget(plusButton);
 
         Component label = Component.literal(text);
-        this.addRenderableOnly(new StringWidget(cx - this.font.width(label) / 2, y + 6, label, this.font));
+        this.addRenderableOnly(UiLabels.label(this.font, cx - this.font.width(label) / 2, y + 6, label));
     }
 
     @Override
