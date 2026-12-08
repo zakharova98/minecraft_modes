@@ -1,6 +1,7 @@
 package com.example.magicwand.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.example.magicwand.client.map.MiniMapClient;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -11,6 +12,7 @@ public class PlayerClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         SkinManager.init();
+        MiniMapClient.init();
 
         KeyMapping.Category category = KeyMapping.Category.register(
                 Identifier.fromNamespaceAndPath("magicwand", "skins"));

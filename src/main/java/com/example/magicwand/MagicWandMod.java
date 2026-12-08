@@ -6,11 +6,18 @@ import com.example.golem.menu.GolemMenus;
 import com.example.unicorn.UnicornEntities;
 import com.example.unicorn.network.UnicornSprintNetworking;
 import com.example.magicwand.command.SkinCommand;
+import com.example.magicwand.airliner.AirlinerBlueprintItem;
+import com.example.magicwand.schematics.SchematicCommand;
 import com.example.magicwand.dynlight.DynamicLightCommand;
 import com.example.magicwand.dynlight.DynamicLights;
 import com.example.magicwand.network.SkinSyncPayload;
 import com.example.magicwand.network.SkinUploadPayload;
 import com.example.magicwand.skin.SkinServer;
+import com.example.magicwand.map.SharedWorldMap;
+import com.example.magicwand.building.BuildingSites;
+import com.example.magicwand.map.WaypointCommand;
+import com.example.magicwand.map.WaypointStore;
+import com.example.magicwand.network.WaypointSyncPayload;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -58,8 +65,12 @@ public class MagicWandMod implements ModInitializer {
     public static final ResourceKey<Item> SNIPER_AMMO_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "sniper_ammo"));
     public static final Item SNIPER_AMMO = Registry.register(BuiltInRegistries.ITEM, SNIPER_AMMO_KEY, new Item(new Item.Properties().setId(SNIPER_AMMO_KEY).stacksTo(64)));
 
+    public static final ResourceKey<Item> AIRLINER_BLUEPRINT_KEY = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, "airliner_blueprint"));
+    public static final Item AIRLINER_BLUEPRINT = Registry.register(BuiltInRegistries.ITEM, AIRLINER_BLUEPRINT_KEY, new AirlinerBlueprintItem(new Item.Properties().setId(AIRLINER_BLUEPRINT_KEY).stacksTo(1)));
+
     @Override
     public void onInitialize() {
+        SharedWorldMap.initialize();
         DranikItems.initialize();
         TeaBushes.initialize();
         CoffeeBushes.initialize();
@@ -89,6 +100,7 @@ public class MagicWandMod implements ModInitializer {
         });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(tab -> {
+            tab.accept(new ItemStack(AIRLINER_BLUEPRINT));
             tab.accept(new ItemStack(MAGIC_WAND));
             tab.accept(new ItemStack(FLASHLIGHT_OFF));
             tab.accept(new ItemStack(TELEPORT_ITEM));
@@ -109,8 +121,13 @@ public class MagicWandMod implements ModInitializer {
         // Скины: пакеты, сервер (хранение + рассылка), команда /skin
         SkinSyncPayload.register();
         SkinUploadPayload.register();
+        WaypointSyncPayload.register();
         SkinServer.init();
         SkinCommand.register();
+        SchematicCommand.register();
+        BuildingSites.initialize();
+        WaypointStore.initialize();
+        WaypointCommand.register();
 
         // Динамический свет (фонарик, факелы и т.д.)
         DynamicLights.init();
