@@ -12,7 +12,7 @@ import java.util.List;
 
 public class GolemSorter {
 
-    private static final int RADIUS = 12;
+    private static final int RADIUS = 25;
 
     public static int sortGolemInventory(GolemEntity golem) {
         if (!(golem.level() instanceof ServerLevel level)) {
